@@ -11,6 +11,27 @@ ADD NEW ENTRIES AT THE TOP FOR NEW TOPICS; UPDATE IN PLACE FOR EXISTING ONES.
 FORMAT: ## ISSUE:{NAME} {YYYY-MM-DD HH:MM} → {CONTENT}
 
 ####### <!-- ANCHOR MARKER - ADD OR UPDATE ENTRIES DIRECTLY BELOW THIS LINE -->
+## ISSUE:roadmap 2026-12-07 12:54 ▸ Check: no commits on `main` since 2026-09-24 (10+ weeks), and all 8 ROADMAP gaps from 2026-11-23 are still open
+
+This updates the 2026-11-23 entry. The newest commit on `main` is still `3c7572d` (2026-09-24), and there are no open pull requests. Each item below was checked again against the current `main`. There is no 2026-11-30 entry in this log.
+
+(1) **Still open: an emailed PIN works as a sign-in for OAuth-only accounts.** In `src/domains/auth/register.ts`, `requestPin` and `resendVerification` are still not gated on `passwordHash` (comments at lines 264 and 282). `verifyPin` still issues a session through `signToken(user.id)` (line 252) and records `metric: { event: "login", method: "pin" }` (line 256).
+
+(2) **Still open: nothing keeps the ERD up to date.** The repo still has no `.github/` directory, so no workflow runs `npm run erd` (`scripts/generate-erd.ts`).
+
+(3) **Still open: there is no way to grant a paid tier.** `package.json` still has no Stripe, RevenueCat, IAP or receipt-verification dependency. The two `PATCH` routes in `src/routes/admin.ts` (lines 54 and 76) moderate reports, and `premiumSince` and `premiumUntil` are only read.
+
+(4) **Still open: matching depends on (3).** `matchUsers` still only joins candidates with `u2.role IN ('super_pro', 'admin')` (`src/domains/user/register.ts:552`). With no in-app way to reach those roles, only users promoted by hand can appear as matches.
+
+(5) **Still open: users can't mute or block.** `Follow.mutedAt` is never referenced in `src/domains/follow/register.ts`, and `blockedAt` is only read (lines 96, 290, 313, 368).
+
+(6) **Still open: two Play Store metrics are always `null`.** `src/modules/playstore/register.ts:54-55` still hardcodes `installs30d` and `activeDevices30d`.
+
+(7) **Still open: the route version doesn't match `minVersion`.** Routes are still mounted under `/1-1-6/*` (starting at `src/index.ts:78`), while the `/app-config` fallback is `"1.1.9"` (`src/index.ts:153`).
+
+(8) **Still open: suggestions can't be accepted or dismissed one at a time.** `src/routes/insights.ts` still has only `GET /`, `GET /view/system` and `POST /refresh`.
+
+(1) and (3) are still the most important: (1) is a live authentication path, and (3) blocks both revenue and matching (4).
 ## ISSUE:roadmap 2026-11-23 12:12 ▸ Check: still no commits on `main` since 2026-09-24 (8+ weeks), and all 8 ROADMAP gaps from 2026-11-16 are still open
 
 This updates the 2026-11-16 entry. The newest commit on `main` is still `3c7572d` (2026-09-24). No migration has landed since `20260828030000_preference_type_value_index`. Each item below was checked again against the current `main`, and the line numbers are confirmed.
