@@ -11,6 +11,19 @@ ADD NEW ENTRIES AT THE TOP FOR NEW TOPICS; UPDATE IN PLACE FOR EXISTING ONES.
 FORMAT: ## ASSET:{NAME} {YYYY-MM-DD HH:MM} → {CONTENT}
 
 ####### <!-- ANCHOR MARKER - ADD OR UPDATE ENTRIES DIRECTLY BELOW THIS LINE -->
+## ASSET:roadmap 2026-12-07 12:54 ▸ Check: nothing new shipped since 2026-09-24, and `main` is unchanged since the 2026-11-23 log
+
+This updates the 2026-11-23 entry. `main` is still at `3c7572d` (2026-09-24), so no new features or migrations have landed, and the assets already recorded remain in the code.
+
+(1) **EmailPin delivery fix is still in place.** `dns.setDefaultResultOrder("ipv4first")` and `net.setDefaultAutoSelectFamily(false)` are at `src/index.ts:18-19`.
+
+(2) **Google/Apple EmailPin support is still in place.** `requestPin` and `resendVerification` accept OAuth-only accounts (`src/domains/auth/register.ts`). The paired ISSUE log tracks the PIN sign-in side effect.
+
+(3) **The ERD generator and committed ERD are still present.** `scripts/generate-erd.ts` (`npm run erd`) and `docs/ERD.md` are unchanged, as is the schema.
+
+(4) **Earlier assets are unchanged:** preference matching (`matchUsers`, `matchLists`), tier setup through `getTier(user)`, the admin user list and report moderation, the App Store and Play Store connections, bookmarks, public username and QR profiles, the metrics and digest pipeline, insight refresh, and the `/1-1-6/*` API surface.
+
+Roadmap items that are still open are listed in the paired ISSUE log.
 ## ASSET:roadmap 2026-11-23 12:12 ▸ Check: nothing new shipped since 2026-09-24, and every asset in the 2026-11-16 log is still live on `main`
 
 This updates the 2026-11-16 entry. `main` is still at `3c7572d` (2026-09-24), and no new features or migrations have landed. Each asset was confirmed again:
