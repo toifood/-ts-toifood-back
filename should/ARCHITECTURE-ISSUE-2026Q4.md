@@ -11,6 +11,19 @@ ADD NEW ENTRIES AT THE TOP FOR NEW TOPICS; UPDATE IN PLACE FOR EXISTING ONES.
 FORMAT: ## ISSUE:{NAME} {YYYY-MM-DD HH:MM} → {CONTENT}
 
 ####### <!-- ANCHOR MARKER - ADD OR UPDATE ENTRIES DIRECTLY BELOW THIS LINE -->
+## ISSUE:ARCHITECTURE 2026-12-07 13:00 ▸ Update to the 2026-11-23 entry: `main` is still at `3c7572d` (73 days), all 8 items are open, 24 days remain in Q4, and the `/chat` fix must cover both of its mounts
+
+**Context.** `toifood/ts-toifood-back` `main` is still at `3c7572d` (2026-09-24T23:42Z), so every item carries over. None of the `1-1-0`, `1-1-2` or `1-1-3` branches has commits that `main` lacks. `v4` has one such commit, dated 2026-05-23, which predates all of these items. Today I re-read `src/routes/chat.ts` and `src/index.ts`, and checked the email log line. Other file and line references come from the earlier Q4 entries.
+
+**Item 2, with more detail.** The chat router is mounted twice, at `/1-1-6/api/chat` (`src/index.ts:87`) and at the legacy `/chat` (`src/index.ts:115`). Neither mount nor the handler (`src/routes/chat.ts:55`) checks the caller. The check therefore belongs inside the router, where it covers both paths. Protecting only `/chat` would leave the versioned path open.
+
+The exposure is also wider than logs and email addresses. `!status` runs `pm2 jlist` (`src/routes/chat.ts:11`) and returns the name, memory use, uptime and restart count of every process that the PM2 daemon lists. `!metrics` returns the day's recipe and discover counts. The fix should verify the Google Chat bearer JWT before any command runs. If the bot is no longer used, removing both mounts is smaller still. `src/modules/email/register.ts:51` still logs `to=${to}`.
+
+**Other items.** Item 4 (five models with no `CREATE TABLE`), item 5 (no database backup), item 7 (no CI) and item 8 (production DB password probably equals the committed test password) are still open. Item 1 still needs a recorded decision and a test. Items 3 and 6 are still documentation and cleanup.
+
+**Plan for the rest of Q4.** The 2026-11-23 entry asked the owner to either start items 2 and 5 or defer them to 2027Q1, and these logs record no answer. The recommendation is to do both before 2026-12-18, ahead of the holiday period. First, take a full and a schema-only `pg_dump` and keep a copy off the Mac mini. This needs no code change, and it preserves the data and the only complete DDL. Second, close or remove `/chat` on both mounts and stop logging recipient addresses. Move items 1, 3, 4, 6, 7 and 8 to 2027Q1 explicitly. Item 8 should be the first of those.
+
+**Correction.** The 2026-11-23 entry said the quarter was about 70% gone. On that date it was about 59% gone. It is about 74% gone today.
 ## ISSUE:ARCHITECTURE 2026-11-23 12:27 ▸ Update to the 2026-11-16 entry: `main` is still frozen at `3c7572d` (60 days), so all 8 items stand, the quarter is now about 70% gone, and the 2026-11-16 deadline to start items 2 and 5 or defer them has passed
 
 **Context.** `toifood/ts-toifood-back` `main` is still at `3c7572d` (2026-09-24T23:42Z, the Happy Eyeballs fix). The latest commits are unchanged: `3c7572d`, `153dc28` (Mermaid ERD) and `d75b29b` (IPv4 DNS order). The repo still has no `.github` directory, so there is still no CI, and there are still 94 migration folders. This check covered the commit history, the migration count and the CI directory only, so the file and line references in the 2026-10-05, 2026-10-12 and 2026-10-19 entries are still the ones to use.
