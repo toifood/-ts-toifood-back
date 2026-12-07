@@ -11,6 +11,24 @@ ADD NEW ENTRIES AT THE TOP FOR NEW TOPICS; UPDATE IN PLACE FOR EXISTING ONES.
 FORMAT: ## ASSET:{NAME} {YYYY-MM-DD HH:MM} → {CONTENT}
 
 ####### <!-- ANCHOR MARKER - ADD OR UPDATE ENTRIES DIRECTLY BELOW THIS LINE -->
+## ASSET:ARCHITECTURE 2026-12-07 13:00 ▸ No architecture change at `3c7572d` (73 days); records the dual mounting of routes, including the ops bot, and a minimal recovery procedure that has not yet been run
+
+**Context.** `toifood/ts-toifood-back` `main` is unchanged at `3c7572d` (2026-09-24T23:42Z). The baseline stands: 20 Prisma models, 15 of them created by a migration, 94 migrations ending at `20260828030000_preference_type_value_index`, no CI, and a single Mac mini behind a Cloudflare Tunnel.
+
+**Routing.** `src/index.ts` serves the API under `/1-1-6/...` and again on legacy unprefixed paths. This includes the Google Chat ops bot, at `/1-1-6/api/chat` and `/chat`. Any router-level change reaches both, while a change made at one mount does not. CORS is restricted to an allow-list, but that only limits browsers and does not authenticate direct callers. The versioned system paths `/1-1-6/system/stats` and `/1-1-6/system/app-config` redirect to the unversioned `/stats` and `/app-config`.
+
+**Migration state.** No progress this quarter. Replaying the migrations on an empty database still cannot produce the full schema, as recorded on 2026-10-12.
+
+**Recovery state.** Code is recoverable from git. The data, the DDL for `UserInsight`, `RecipeReview`, `Property`, `Draft` and `Notification`, the production `.env` and the metric files under `would/` are still treated as host-only, because no backup procedure is documented.
+
+**Proposed minimum recovery procedure (not yet run or tested).**
+
+```bash
+pg_dump -h localhost -U toifood -Fc -f toifood-$(date +%F).dump toifood
+pg_dump -h localhost -U toifood --schema-only -f toifood-schema-$(date +%F).sql toifood
+```
+
+Copy both files and the production `.env` to encrypted storage off the Mac mini. Do not commit them to git. To prove the backup works, restore it into an empty scratch database with `pg_restore --no-owner -d <scratch_db> <dump file>` and compare row counts with production. Until that restore succeeds, treat the project as having no verified backup.
 ## ASSET:ARCHITECTURE 2026-11-23 12:27 ▸ No architecture change since the 2026-11-16 entry: code still frozen at `3c7572d` (60 days), so the Q4 baseline (20 models, 94 migrations, single Mac mini plus Cloudflare Tunnel) is unchanged
 
 **Context.** `toifood/ts-toifood-back` `main` is still at `3c7572d` (2026-09-24T23:42Z). The latest commits are the Happy Eyeballs fix, the generated Mermaid ERD and the forced IPv4 DNS order. This check covered the commit history, the migration count (94) and the CI directory (none) only.
